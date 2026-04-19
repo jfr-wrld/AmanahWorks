@@ -16,7 +16,8 @@ export default function Navbar() {
 
   const navItems = [
     { name: 'Home', path: '/' },
-    { name: 'Dashboard', path: '/dashboard' },
+    { name: 'My Jobs', path: '/dashboard' },
+    { name: 'Explore', path: '/explore' },
   ];
 
   const handleCopy = () => {

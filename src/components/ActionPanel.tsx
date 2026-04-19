@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
+import { useNavigate } from 'react-router-dom';
 import { 
-  UserPlus, Coins, Upload, CheckCircle2, RotateCcw, 
+  Briefcase, Coins, Upload, CheckCircle2, RotateCcw, 
   XCircle, ExternalLink, FileCheck, Shield, Lock,
-  AlertTriangle, PartyPopper
+  AlertTriangle, PartyPopper, ArrowRight
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
@@ -17,7 +18,7 @@ export default function ActionPanel() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
     >
-      {job.status === 'idle' && <CreateJobPanel createJob={createJob} />}
+      {job.status === 'idle' && <CreateJobCTA />}
       {job.status === 'open' && <DepositPanel depositFunds={depositFunds} />}
       {job.status === 'funded' && currentRole === 'freelancer' && <SubmitProofPanel submitProof={submitProof} />}
       {job.status === 'funded' && currentRole === 'client' && <WorkInProgressPanel />}
@@ -37,52 +38,32 @@ export default function ActionPanel() {
   );
 }
 
-// ─────── IDLE: Create Job ───────
-function CreateJobPanel({ createJob }: { createJob: (title: string, addr: string) => void }) {
-  const [title, setTitle] = useState('Design Landing Page');
-  const [freelancerAddr, setFreelancerAddr] = useState('');
+// ─────── IDLE: Navigate to Create Job Page ───────
+function CreateJobCTA() {
+  const navigate = useNavigate();
 
   return (
     <div className="bg-surface-low border border-outline-variant/15 rounded-2xl p-6 md:p-8 card-hover">
-      <div className="flex items-center gap-3 mb-6">
+      <div className="flex items-center gap-3 mb-5">
         <div className="w-9 h-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
-          <UserPlus className="w-4 h-4 text-primary" />
+          <Briefcase className="w-4 h-4 text-primary" />
         </div>
         <div>
-          <h3 className="font-bold">Create Job</h3>
-          <p className="text-xs text-on-surface-variant">Define the escrow agreement</p>
+          <h3 className="font-bold">Create a New Job</h3>
+          <p className="text-xs text-on-surface-variant">Define scope, budget, and expectations</p>
         </div>
       </div>
-      <div className="space-y-5">
-        <div className="space-y-2">
-          <label className="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Job Title</label>
-          <input
-            type="text"
-            value={title}
-            onChange={e => setTitle(e.target.value)}
-            placeholder="e.g. Design Landing Page"
-            className="w-full bg-surface-lowest text-on-surface rounded-xl border border-outline-variant/20 focus:border-primary/50 focus:ring-2 focus:ring-primary/10 py-3.5 px-5 text-sm transition-all placeholder:text-on-surface-variant/30 outline-none"
-          />
-        </div>
-        <div className="space-y-2">
-          <label className="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Freelancer Address</label>
-          <input
-            type="text"
-            value={freelancerAddr}
-            onChange={e => setFreelancerAddr(e.target.value)}
-            placeholder="0x..."
-            className="w-full bg-surface-lowest text-on-surface rounded-xl border border-outline-variant/20 focus:border-primary/50 focus:ring-2 focus:ring-primary/10 py-3.5 px-5 text-sm font-mono transition-all placeholder:text-on-surface-variant/30 outline-none"
-          />
-        </div>
-        <button
-          onClick={() => createJob(title, freelancerAddr)}
-          disabled={!title}
-          className="w-full py-3.5 rounded-xl btn-primary-gradient text-on-primary font-bold text-sm btn-glow transition-all hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:shadow-none flex items-center justify-center gap-2"
-        >
-          <Lock className="w-4 h-4" />
-          Create Job
-        </button>
-      </div>
+      <p className="text-sm text-on-surface-variant mb-6 leading-relaxed">
+        Set up your escrow agreement with a detailed job description, category, budget, deadline, and revision limits.
+      </p>
+      <button
+        onClick={() => navigate('/create-job')}
+        className="w-full py-3.5 rounded-xl btn-primary-gradient text-on-primary font-bold text-sm btn-glow transition-all hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2"
+      >
+        <Briefcase className="w-4 h-4" />
+        Create New Job
+        <ArrowRight className="w-4 h-4" />
+      </button>
     </div>
   );
 }

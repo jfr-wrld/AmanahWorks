@@ -168,4 +168,8 @@
     75%  { transform: translate(70%, 10%); }
     100% { transform: translate(80%, 70%); }
   }
+
+  .input-base {
+    @apply w-full bg-surface-lowest text-on-surface rounded-xl border border-outline-variant/20 focus:border-primary/50 focus:ring-2 focus:ring-primary/10 py-3.5 px-5 text-sm transition-all placeholder:text-on-surface-variant/30 outline-none;
+  }
 }
